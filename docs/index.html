@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reefer Trip Cost Calculator</title>
+<meta name="description" content="Estimate the full cost and a quote for a refrigerated truck trip: fuel, reefer unit, empty return, tolls, crew, vehicle time cost, overheads and margin, with sensitivity analysis.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>Reefer Trip Cost Calculator</h1>
+  <p class="sub">Full cost and quote for one refrigerated truck trip. <strong>Defaults are illustrative assumptions; replace them with your own.</strong></p>
+</header>
+
+<div class="layout">
+  <form id="inputs" class="panel" autocomplete="off" aria-label="Trip inputs">
+    <fieldset>
+      <legend>Route</legend>
+      <label>Distance, one way (km)<input type="number" id="distanceKm" min="1" max="5000" step="1"></label>
+      <label>Average speed (km/h)<input type="number" id="avgSpeedKmph" min="5" max="90" step="1"></label>
+      <label>Loading + unloading (h)<input type="number" id="loadUnloadHours" min="0" max="72" step="0.5"></label>
+      <label>Pre-cooling (h)<input type="number" id="preCoolHours" min="0" max="12" step="0.5"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Vehicle</legend>
+      <label class="full">Vehicle type<select id="vehicle"></select></label>
+      <label>Mileage (km/L)<input type="number" id="kmPerLitre" min="0.5" step="0.1" data-vehicle></label>
+      <label>Reefer fuel (L/h)<input type="number" id="reeferLitresPerHour" min="0" step="0.1" data-vehicle></label>
+      <label>Fixed cost (₹/day)<input type="number" id="fixedPerDay" min="0" step="100" data-vehicle></label>
+      <label>Maintenance (₹/km)<input type="number" id="maintPerKm" min="0" step="0.1" data-vehicle></label>
+      <label>Tyres (₹/km)<input type="number" id="tyresPerKm" min="0" step="0.1" data-vehicle></label>
+      <label>Pallets loaded<input type="number" id="palletsLoaded" min="1" step="1"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Running costs</legend>
+      <label>Diesel (₹/L)<input type="number" id="dieselPerLitre" min="1" step="0.5"></label>
+      <label>Tolls (₹/km)<input type="number" id="tollPerKm" min="0" step="0.1"></label>
+      <label>Driver cost (₹/day)<input type="number" id="driverCostPerDay" min="0" step="50"></label>
+      <label>Crew (drivers)<input type="number" id="crew" min="1" max="3" step="1"></label>
+      <label>Parking, permits (₹/trip)<input type="number" id="miscPerTrip" min="0" step="50"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Commercial</legend>
+      <label>Empty return share (%)<input type="number" id="emptyReturnShare" min="0" max="100" step="5" data-pct></label>
+      <label>Overheads (%)<input type="number" id="overheadPct" min="0" max="100" step="1" data-pct></label>
+      <label>Target margin (%)<input type="number" id="marginPct" min="0" max="90" step="1" data-pct></label>
+      <label>GST on quote (%)<input type="number" id="gstPct" min="0" max="50" step="1" data-pct></label>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="reset">Reset defaults</button>
+      <p id="error" class="error" role="alert"></p>
+    </div>
+  </form>
+
+  <main class="results">
+    <section class="kpis" id="kpis" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>Where the money goes</h2>
+      <p class="note">Cost of one loaded trip, ₹. Empty return covers only the share of trips with no backhaul.</p>
+      <div class="chart"><canvas id="c-breakdown" role="img" aria-label="Bar chart of trip cost by component"></canvas></div>
+      <div class="tbl" id="t-breakdown"></div>
+      <button type="button" id="csv" class="link">Download breakdown (CSV)</button>
+    </section>
+
+    <section class="card">
+      <h2>What moves the cost most</h2>
+      <p class="note">Change in total trip cost (₹) when each input moves 10% down or up, others held constant.</p>
+      <div class="chart"><canvas id="c-tornado" role="img" aria-label="Tornado chart of cost sensitivity"></canvas></div>
+      <details><summary>View as table</summary><div class="tbl" id="t-tornado"></div></details>
+    </section>
+
+    <section class="card">
+      <h2>Compare scenarios</h2>
+      <p class="note">Save the current inputs to compare routes, vehicles or backhaul assumptions side by side.</p>
+      <div class="save-row">
+        <input type="text" id="scenarioName" placeholder="Scenario name, e.g. Pune–Delhi with backhaul" maxlength="60" aria-label="Scenario name">
+        <button type="button" id="save">Save scenario</button>
+      </div>
+      <div class="tbl" id="t-scenarios"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p>Portfolio project by Anurag Belsare, built with AI-assisted development. The cost logic lives in
+  <code>cost-model.js</code> and is covered by unit tests. <a id="repo-link" href="https://github.com/anuragbelsare/reefer-trip-cost-calculator">Source on GitHub</a>.</p>
+  <p>Illustrative tool for estimates. Not a tariff, and not tax advice: check the GST treatment that applies to your billing.</p>
+</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
