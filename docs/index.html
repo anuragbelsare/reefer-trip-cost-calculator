@@ -5,17 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reefer Trip Cost Calculator</title>
 <meta name="description" content="Estimate the full cost and a quote for a refrigerated truck trip: fuel, reefer unit, empty return, tolls, crew, vehicle time cost, overheads and margin, with sensitivity analysis.">
+<meta name="theme-color" content="#060b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316253c'/%3E%3Cpath d='M12 40V22h22v18M34 28h9l7 7v5H34' fill='none' stroke='%235eead4' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='4' fill='%235aa2ff'/%3E%3Ccircle cx='44' cy='44' r='4' fill='%235aa2ff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="viz-root">
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="https://anuragbelsare.github.io/"><span class="mono" aria-hidden="true">AB</span><span class="brand-name">Anurag Belsare</span></a>
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="https://anuragbelsare.github.io/"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Portfolio</a>
+      <a class="btn btn-sm btn-solid" href="https://github.com/anuragbelsare/reefer-trip-cost-calculator"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>Source code</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<header class="hero">
+  <div class="meta">
+    <span class="badge">Illustrative defaults</span>
+    <span class="live"><span class="pulse" aria-hidden="true"></span>Live demo</span>
+  </div>
   <h1>Reefer Trip Cost Calculator</h1>
   <p class="sub">Full cost and quote for one refrigerated truck trip. <strong>Defaults are illustrative assumptions; replace them with your own.</strong></p>
 </header>
 
 <div class="layout">
   <form id="inputs" class="panel" autocomplete="off" aria-label="Trip inputs">
+    <p class="panel-title"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>All inputs</p>
     <fieldset>
       <legend>Route</legend>
       <label>Distance, one way (km)<input type="number" id="distanceKm" min="1" max="5000" step="1"></label>
@@ -39,7 +68,7 @@
       <label>Tolls (₹/km)<input type="number" id="tollPerKm" min="0" step="0.1"></label>
       <label>Driver cost (₹/day)<input type="number" id="driverCostPerDay" min="0" step="50"></label>
       <label>Crew (drivers)<input type="number" id="crew" min="1" max="3" step="1"></label>
-      <label>Parking, permits (₹/trip)<input type="number" id="miscPerTrip" min="0" step="50"></label>
+      <label class="full">Parking, permits (₹/trip)<input type="number" id="miscPerTrip" min="0" step="50"></label>
     </fieldset>
     <fieldset>
       <legend>Commercial</legend>
@@ -49,35 +78,74 @@
       <label>GST on quote (%)<input type="number" id="gstPct" min="0" max="50" step="1" data-pct></label>
     </fieldset>
     <div class="actions">
-      <button type="button" id="reset">Reset defaults</button>
+      <button type="button" id="reset" class="btn">Reset defaults</button>
       <p id="error" class="error" role="alert"></p>
     </div>
   </form>
 
   <main class="results">
-    <section class="kpis" id="kpis" aria-live="polite"></section>
-
-    <section class="card">
-      <h2>Where the money goes</h2>
-      <p class="note">Cost of one loaded trip, ₹. Empty return covers only the share of trips with no backhaul.</p>
-      <div class="chart"><canvas id="c-breakdown" role="img" aria-label="Bar chart of trip cost by component"></canvas></div>
-      <div class="tbl" id="t-breakdown"></div>
-      <button type="button" id="csv" class="link">Download breakdown (CSV)</button>
+    <section class="viz" aria-label="Quick what-if">
+      <div class="viz-bar">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="viz-title">Quick what-if</span>
+        <span class="viz-tag">Linked to all inputs</span>
+      </div>
+      <div class="route" aria-hidden="true">
+        <span class="node node-a">Origin</span>
+        <div class="road">
+          <span class="lane lane-out"></span>
+          <span class="lane lane-back" id="rf-back"></span>
+          <span class="truck"><svg class="ic"><use href="#i-truck"/></svg></span>
+          <span class="road-label" id="rf-route"></span>
+        </div>
+        <span class="node node-b">Destination</span>
+      </div>
+      <div class="sliders">
+        <label class="sl"><span class="sl-top"><span>Distance, one way</span><output id="qo-distanceKm"></output></span>
+          <input type="range" id="q-distanceKm" min="50" max="3000" step="10"></label>
+        <label class="sl"><span class="sl-top"><span>Diesel price</span><output id="qo-dieselPerLitre"></output></span>
+          <input type="range" id="q-dieselPerLitre" min="60" max="130" step="0.5"></label>
+        <label class="sl"><span class="sl-top"><span>Returns running empty</span><output id="qo-emptyReturnShare"></output></span>
+          <input type="range" id="q-emptyReturnShare" min="0" max="100" step="5"></label>
+        <label class="sl"><span class="sl-top"><span>Pallets loaded (of <span id="q-cap">14</span>)</span><output id="qo-palletsLoaded"></output></span>
+          <input type="range" id="q-palletsLoaded" min="1" max="14" step="1"></label>
+      </div>
+      <div class="kpis" id="kpis" aria-live="polite"></div>
     </section>
 
     <section class="card">
-      <h2>What moves the cost most</h2>
+      <div class="card-head">
+        <span class="card-ic c-blue"><svg class="ic" aria-hidden="true"><use href="#i-rupee"/></svg></span>
+        <h2>Where the money goes</h2>
+        <span class="bd-total" id="bd-total"></span>
+      </div>
+      <p class="note">Cost of one loaded trip, ₹. Empty return covers only the share of trips with no backhaul.</p>
+      <ul class="bars" id="bars"></ul>
+      <div class="card-foot">
+        <details><summary>View as table</summary><div class="tbl" id="t-breakdown"></div></details>
+        <button type="button" id="csv" class="btn btn-sm"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download breakdown (CSV)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-ic c-amber"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+        <h2>What moves the cost most</h2>
+      </div>
       <p class="note">Change in total trip cost (₹) when each input moves 10% down or up, others held constant.</p>
       <div class="chart"><canvas id="c-tornado" role="img" aria-label="Tornado chart of cost sensitivity"></canvas></div>
       <details><summary>View as table</summary><div class="tbl" id="t-tornado"></div></details>
     </section>
 
     <section class="card">
-      <h2>Compare scenarios</h2>
+      <div class="card-head">
+        <span class="card-ic c-violet"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span>
+        <h2>Compare scenarios</h2>
+      </div>
       <p class="note">Save the current inputs to compare routes, vehicles or backhaul assumptions side by side.</p>
       <div class="save-row">
         <input type="text" id="scenarioName" placeholder="Scenario name, e.g. Pune–Delhi with backhaul" maxlength="60" aria-label="Scenario name">
-        <button type="button" id="save">Save scenario</button>
+        <button type="button" id="save" class="btn btn-solid">Save scenario</button>
       </div>
       <div class="tbl" id="t-scenarios"></div>
     </section>
